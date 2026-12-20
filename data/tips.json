@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedFor": {
+    "macos": "macOS Tahoe 26 (26.7.4)"
+  },
+  "lastChecked": "2026-12-20",
+  "items": [
+    {
+      "id": "tip-red-dot",
+      "title": "Clicking the red dot does not quit most apps",
+      "summary": "It usually only closes the window; the app stays running in the Dock (watch for the tiny dot beneath its icon). Press ⌘Q to quit completely.",
+      "why": "Explains why beginners sometimes wonder why an app is still open in the menu bar.",
+      "priority": "recommended",
+      "isMyth": false,
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true
+    },
+    {
+      "id": "tip-dmg-eject",
+      "title": "Eject the installer disk after installing an app",
+      "summary": "After dragging an app from a .dmg window into Applications, eject the virtual disk in Finder and delete the .dmg from Downloads.",
+      "why": "Keeps your Desktop tidy and stops you from running an app straight from the installer image.",
+      "priority": "recommended",
+      "isMyth": false,
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true
+    },
+    {
+      "id": "tip-screen-covers",
+      "title": "Skip hard webcam covers and thick keyboard covers",
+      "summary": "Apple designs MacBook displays with extremely tight clearance when closed. Hard plastic sliders or silicone mats can press on the glass and crack it.",
+      "why": "MacBooks already have a hardware-wired green indicator light beside the camera.",
+      "priority": "must",
+      "isMyth": false,
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/en-us/102177"
+    },
+    {
+      "id": "tip-cleaners-myth",
+      "title": "You do not need third-party 'cleaner' or 'RAM booster' apps",
+      "summary": "macOS already manages memory, caches, malware blocking (XProtect + Gatekeeper), and disk maintenance automatically. Many cleaner apps nag you with scary warnings to sell subscriptions.",
+      "why": "Unused RAM is wasted RAM — macOS intentionally caches recent apps so they launch faster.",
+      "priority": "must",
+      "isMyth": true,
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true
+    },
+    {
+      "id": "tip-return-rename",
+      "title": "Return renames a file in Finder — it does not open it",
+      "summary": "Press Space to preview with Quick Look, or ⌘↓ (Command + Down Arrow) to open the selected file.",
+      "why": "One of the most common day-one surprises for Windows users.",
+      "priority": "recommended",
+      "isMyth": false,
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/en-us/102650"
+    },
+    {
+      "id": "tip-homebrew",
+      "title": "Wait until you need coding tools before tweaking Terminal",
+      "summary": "Avoid pasting random Terminal commands from blogs or forums without understanding what they do — especially anything starting with sudo.",
+      "why": "One misunderstood command can delete files or change permissions that are hard to undo.",
+      "priority": "must",
+      "isMyth": false,
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true
+    },
+    {
+      "id": "tip-icloud-not-backup",
+      "title": "iCloud Drive sync is not the same as a backup",
+      "summary": "If you accidentally delete a synced file and empty Trash, it disappears from iCloud on your other devices too. Pair iCloud with Time Machine or another versioned backup.",
+      "why": "Protects important projects, photos, and notes from accidental mistakes.",
+      "priority": "must",
+      "isMyth": true,
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/en-us/104984"
+    },
+    {
+      "id": "tip-spotlight-math",
+      "title": "Spotlight doubles as a quick calculator and converter",
+      "summary": "Press ⌘Space and type things like 24*15, 35C in F, or 50 USD in INR.",
+      "why": "Saves opening a browser tab or Calculator app dozens of times a day.",
+      "priority": "optional",
+      "isMyth": false,
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true
+    },
+    {
+      "id": "tip-ram-24gb",
+      "title": "24GB unified memory handles everyday coding effortlessly",
+      "summary": "On Apple Silicon, unified memory is shared cleanly between CPU and GPU. Do not panic if Activity Monitor shows lots of memory 'Used' — check Memory Pressure instead.",
+      "why": "macOS caches aggressively to keep the system snappy; green Memory Pressure means you are completely fine.",
+      "priority": "optional",
+      "isMyth": true,
+      "appliesTo": ["mba-m5", "mbp-14-16", "apple-silicon"],
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac"
+    }
+  ]
+}

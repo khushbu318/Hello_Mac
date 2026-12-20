@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedFor": {
+    "macos": "macOS Tahoe 26 (26.7.4)"
+  },
+  "lastChecked": "2026-12-20",
+  "title": "First-Day Setup Checklist",
+  "description": "Progress is saved locally in your browser's localStorage — nothing leaves your Mac.",
+  "items": [
+    {
+      "id": "setup-updates",
+      "title": "Install pending macOS updates",
+      "description": "Open System Settings → General → Software Update and install any security or point updates.",
+      "why": "New Macs often ship with an older point release; updating first closes security bugs.",
+      "priority": "must",
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/en-us/108382"
+    },
+    {
+      "id": "setup-apple-account",
+      "title": "Sign in to your Apple Account & review iCloud",
+      "description": "Check System Settings → your name → iCloud and choose only what you actually want synced (Desktop & Documents, Photos, Keychain, Find My).",
+      "why": "Prevents surprises with iCloud storage limits while keeping contacts and passwords backed up.",
+      "priority": "must",
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/en-us/111001"
+    },
+    {
+      "id": "setup-filevault",
+      "title": "Turn on FileVault disk encryption",
+      "description": "Open System Settings → Privacy & Security → FileVault and make sure it is turned On. Store the recovery key safely (or link it to your Apple Account).",
+      "why": "Protects your files if your Mac is ever lost or stolen, with no noticeable slowdown on Apple Silicon.",
+      "priority": "must",
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/guide/mac-help/mh11785/mac"
+    },
+    {
+      "id": "setup-findmy",
+      "title": "Enable Find My Mac",
+      "description": "Open System Settings → your name → iCloud → Find My Mac and turn it On.",
+      "why": "Lets you locate, lock, or erase your Mac remotely if it goes missing.",
+      "priority": "must",
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/en-us/102509"
+    },
+    {
+      "id": "setup-touchid",
+      "title": "Set up Touch ID and a strong login password",
+      "description": "Open System Settings → Touch ID & Password and add your primary finger (plus a second finger from your other hand for convenience).",
+      "why": "Makes locking and unlocking effortless, so you never feel tempted to weaken your password.",
+      "priority": "recommended",
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/en-us/102310"
+    },
+    {
+      "id": "setup-timemachine",
+      "title": "Set up Time Machine backups",
+      "description": "Plug in an external SSD or hard drive (ideally 2× your used storage) and configure System Settings → General → Time Machine.",
+      "why": "iCloud sync is not a full backup. Time Machine protects against accidental deletion, bad updates, and drive failure.",
+      "priority": "must",
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/en-us/104984"
+    },
+    {
+      "id": "setup-passwords",
+      "title": "Start using a password manager",
+      "description": "Use Apple's built-in Passwords app (or a trusted cross-platform manager like Bitwarden or 1Password) instead of reusing passwords.",
+      "why": "Unique passwords stop a single leaked website from compromising your email or GitHub account.",
+      "priority": "must",
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/guide/passwords/welcome/web"
+    },
+    {
+      "id": "setup-trusted-sources",
+      "title": "Keep app installs restricted to trusted sources",
+      "description": "Check System Settings → Privacy & Security → Allow applications from → App Store & Known Developers (avoid downloading random .dmg files from search ads).",
+      "why": "Built-in Gatekeeper and XProtect protect your Mac far better than third-party antivirus or cleaner apps.",
+      "priority": "must",
+      "appliesTo": "all",
+      "minMacOS": "13",
+      "verified": true,
+      "sourceUrl": "https://support.apple.com/en-us/102445"
+    }
+  ]
+}

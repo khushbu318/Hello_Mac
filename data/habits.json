@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedFor": {
+    "macos": "macOS Tahoe 26 (26.7.4)"
+  },
+  "lastChecked": "2026-12-20",
+  "routines": [
+    {
+      "id": "daily",
+      "label": "Daily",
+      "rrule": "FREQ=DAILY",
+      "summary": "Quick 30-second habits before closing the lid",
+      "tasks": [
+        "Lock your screen (⌃⌘Q) when stepping away.",
+        "Quit heavy apps or dev servers you are truly finished with (⌘Q).",
+        "Make sure nothing is sitting on the keyboard before closing the lid — avoid keyboard covers and webcam sliders that can press against the screen."
+      ]
+    },
+    {
+      "id": "weekly",
+      "label": "Weekly",
+      "rrule": "FREQ=WEEKLY;BYDAY=SU",
+      "summary": "Sunday 5-minute tidy-up",
+      "tasks": [
+        "Restart your Mac cleanly once a week (Apple menu → Restart).",
+        "Clear the Downloads folder of old installers (.dmg / .pkg) and duplicates.",
+        "Wipe the keyboard and palm rest gently with a dry, soft, lint-free cloth."
+      ]
+    },
+    {
+      "id": "monthly",
+      "label": "Monthly",
+      "rrule": "FREQ=MONTHLY;BYMONTHDAY=1",
+      "summary": "10-minute health & backup check",
+      "tasks": [
+        "Verify your Time Machine backup actually ran recently (not just turned on).",
+        "Check System Settings → General → Software Update for security fixes.",
+        "Check System Settings → General → Storage to spot huge forgotten files or caches.",
+        "Empty Trash after reviewing it once."
+      ]
+    },
+    {
+      "id": "quarterly",
+      "label": "Every 3 Months",
+      "rrule": "FREQ=MONTHLY;INTERVAL=3;BYMONTHDAY=1",
+      "summary": "15-minute security & physical care",
+      "tasks": [
+        "Review System Settings → General → Login Items & Extensions and turn off apps you no longer use.",
+        "Clean the display gently with a dry (or lightly water-dampened) microfibre cloth — never spray liquid directly on the screen.",
+        "Check System Settings → Battery → Battery Health to confirm status is Normal.",
+        "Review VS Code extensions and uninstall ones you never use."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedFor": {
+    "macos": "macOS Tahoe 26 (26.7.4)"
+  },
+  "lastChecked": "2026-12-20",
+  "tldr": {
+    "title": "Safe operating temperature (official Apple guidance)",
+    "body": "Use your MacBook where the room temperature is between 10° and 35°C (50° and 95°F). MacBook Air models have no fan, so feeling noticeably warm on the bottom during heavy work is normal — internal sensors slow the chip automatically before damage can occur."
+  },
+  "normalVsCheck": [
+    {
+      "label": "Usually normal",
+      "tone": "success",
+      "points": [
+        "Warm during the first 24–48 hours after setup while Spotlight and Photos index files.",
+        "Warm while charging quickly (especially with a 70W+ adapter) in a warm room.",
+        "Warm during video calls, compiling large projects, running local AI models, or gaming.",
+        "MacBook Air feels warmer to the touch than a fan-cooled Pro because the metal case radiates heat silently."
+      ]
+    },
+    {
+      "label": "Worth checking",
+      "tone": "warn",
+      "points": [
+        "Hot while idle with only one or two light apps open.",
+        "Battery draining quickly at the same time as unusual warmth.",
+        "MacBook Pro fans running loudly when you are only reading or writing.",
+        "A fanless Mac becoming uncomfortable to hold even after closing heavy apps."
+      ]
+    }
+  ],
+  "activityMonitorTips": [
+    "Open Activity Monitor via Spotlight (⌘Space → type Activity Monitor).",
+    "Click the CPU tab and sort by % CPU (click the column header) to spot the top app using power.",
+    "Check the Energy tab → Energy Impact column to find apps quietly draining battery and creating heat.",
+    "Check the Memory tab → watch the Memory Pressure graph at the bottom: green is healthy; yellow or red means heavy swapping."
+  ],
+  "flowchartTitle": "My Mac feels hot — step-by-step fix",
+  "flowchart": [
+    {
+      "step": 1,
+      "title": "Check where it is sitting",
+      "action": "Move the Mac onto a flat, hard desk or table. Take it off beds, pillows, sofas, or blankets.",
+      "branch": "If it was on soft fabric or in direct sunlight, wait 10 minutes — it often cools right down."
+    },
+    {
+      "step": 2,
+      "title": "Check if you are fast-charging or running heavy work",
+      "action": "Video calls, big builds, software updates, or charging from 10% to 70% naturally add heat.",
+      "branch": "If you just finished a heavy task or update, let it rest for 5 minutes."
+    },
+    {
+      "step": 3,
+      "title": "Open Activity Monitor → CPU tab",
+      "action": "Sort by % CPU. Look for a runaway browser tab, stuck sync process, or leftover dev server.",
+      "branch": "If one app sits near 90–100%+ while idle, quit that app (⌘Q) — or stop it from Activity Monitor's X button."
+    },
+    {
+      "step": 4,
+      "title": "Unplug thirsty accessories temporarily",
+      "action": "Disconnect USB-C hubs or external displays for a minute if they are drawing power or pushing high resolution.",
+      "branch": "Cheap unpowered hubs can run warm right next to the MacBook ports."
+    },
+    {
+      "step": 5,
+      "title": "Restart your Mac",
+      "action": "Use Apple menu → Restart to clear stuck background processes cleanly.",
+      "branch": "If heat and high CPU return immediately after a clean restart with nothing open, check System Settings → General → Login Items & Extensions."
+    },
+    {
+      "step": 6,
+      "title": "If it still feels unusually hot or shuts down",
+      "action": "Do not install 'fan booster' or 'cooling' cleaner apps. Contact Apple Support or visit an Apple Store / Authorised Service Provider.",
+      "branch": "Also check whether your room is above 35°C (95°F)."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Apple Support: Keep your Mac notebook within acceptable operating temperatures",
+      "url": "https://support.apple.com/en-us/102336"
+    },
+    {
+      "label": "Apple Support: Activity Monitor User Guide",
+      "url": "https://support.apple.com/guide/activity-monitor/welcome/mac"
+    }
+  ]
+}

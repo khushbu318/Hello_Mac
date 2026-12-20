@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedFor": {
+    "macos": "macOS Tahoe 26 (26.7.4)"
+  },
+  "lastChecked": "2026-12-20",
+  "tldr": {
+    "title": "Is it okay to leave the charger plugged in?",
+    "body": "Yes. Modern MacBooks stop continuous charging when the battery reaches 100%, and Optimised Battery Charging delays topping up past 80% when macOS predicts you will stay plugged in. You do not need to babysit the percentage or unplug at 80% every day."
+  },
+  "sections": [
+    {
+      "title": "Everyday charging habits",
+      "items": [
+        "Plug in when convenient and unplug when you need to move — lithium-ion batteries do not need full 0% to 100% drains.",
+        "Avoid letting the battery sit at 0% for weeks. If storing your Mac for a long time, Apple recommends leaving it around half charged in a cool place.",
+        "Charging pauses automatically if the battery gets too warm — let the Mac cool down before worrying.",
+        "On MacBook Air M5, fast charging works with a 70W or higher USB PD adapter; the standard 30W or 35W adapter is gentler and great overnight."
+      ]
+    },
+    {
+      "title": "What macOS battery features actually do",
+      "items": [
+        "Optimised Battery Charging: learns your routine and shows “Charging On Hold” near 80% when you normally stay plugged in.",
+        "Charge Limit (compatible Apple Silicon models): lets you set a hard ceiling such as 80% if you almost never unplug.",
+        "Low Power Mode: dims the screen slightly, reduces background activity, and scales back peak performance to stretch battery life away from a plug.",
+        "Energy Modes (supported MacBook Pro models): adds High Power Mode for sustained heavy workloads."
+      ]
+    },
+    {
+      "title": "Biggest real-world battery drains",
+      "items": [
+        "High screen brightness (the display is usually the #1 power consumer).",
+        "Video calls, screen sharing, and heavy web apps with dozens of active tabs.",
+        "Background dev tools: Docker / containers, local servers left running, or runaway browser tabs.",
+        "USB-C hubs, external SSDs, and monitors drawing power directly from the MacBook battery."
+      ]
+    },
+    {
+      "title": "Quick battery myths cleared up",
+      "items": [
+        "Myth: “You must drain a new MacBook to 0% to calibrate it.” — False. Modern lithium-ion batteries wear faster when drained completely.",
+        "Myth: “Closing every single app constantly saves huge battery.” — Mostly false. Idle apps use very little power; check Activity Monitor → Energy tab for the actual culprits.",
+        "Myth: “You need a third-party battery optimizer app.” — False. Built-in macOS battery management handles charging safety automatically."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Apple Support: If your Mac battery won't charge / Optimized Battery Charging",
+      "url": "https://support.apple.com/en-us/102338"
+    },
+    {
+      "label": "Apple Support: Charge your MacBook Air or MacBook Pro",
+      "url": "https://support.apple.com/en-us/102378"
+    }
+  ]
+}

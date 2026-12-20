@@ -27,6 +27,10 @@ export function matchesSelection(item, modelId = currentState.modelId, osId = cu
     return false;
   }
 
+  if (item.maxMacOS && Number(item.maxMacOS) < osNum) {
+    return false;
+  }
+
   const applies = item.appliesTo;
   if (!applies || applies === 'all' || (Array.isArray(applies) && applies.includes('all'))) {
     return true;

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedFor": {
+    "macos": "macOS Tahoe 26 (26.7.4)"
+  },
+  "lastChecked": "2026-12-20",
+  "quickAnswer": {
+    "title": "Short answer: Almost never on Apple Silicon Macs.",
+    "body": "You do not need a classic disk partition just to 'separate C: and D:' like on older Windows PCs. On Apple Silicon Macs, macOS uses APFS (Apple File System), which lets you add flexible volumes inside one shared container — without guessing fixed sizes."
+  },
+  "backupWarning": {
+    "title": "Backup warning — always do this first",
+    "body": "Before adding, resizing, erasing, or deleting any partition or volume in Disk Utility, run a fresh Time Machine backup (or copy important folders to an external drive). A single wrong click on Erase or Partition can wipe data permanently."
+  },
+  "apfsDiagram": {
+    "containerLabel": "One APFS Container (uses your full 1TB SSD dynamically)",
+    "volumes": [
+      {
+        "name": "Macintosh HD (System)",
+        "detail": "Read-only signed macOS volume managed by Apple."
+      },
+      {
+        "name": "Data (Your files & apps)",
+        "detail": "Automatically grows or shrinks as you save files."
+      },
+      {
+        "name": "Optional: Projects / Beta",
+        "detail": "Extra APFS volume sharing the same free space pool."
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "scenario": "Just organising Work, Personal, and Coding files",
+      "recommendation": "Use regular folders (no partition, no extra volume)",
+      "why": "Zero risk, works effortlessly with Spotlight, iCloud, and Time Machine."
+    },
+    {
+      "scenario": "Testing a beta version of macOS safely",
+      "recommendation": "Add an APFS Volume (not a fixed partition)",
+      "why": "Shares free space automatically and can be deleted cleanly when done."
+    },
+    {
+      "scenario": "Setting a hard storage cap for a separate workspace",
+      "recommendation": "APFS Volume with Size Options (Reserve / Quota)",
+      "why": "Lets you set a ceiling without permanently splitting the SSD."
+    },
+    {
+      "scenario": "Dual-booting another OS that requires its own file system (rare on Apple Silicon)",
+      "recommendation": "Use an official installer's guided partition tool — or prefer a Virtual Machine (VM)",
+      "why": "Manual partitioning is easy to get wrong; VMs are safer for most beginners."
+    }
+  ],
+  "stepsAddVolume": [
+    "Run a fresh Time Machine backup to an external drive first.",
+    "Open Disk Utility (⌘Space → type Disk Utility).",
+    "Select an existing APFS volume in the left sidebar (usually under your internal drive).",
+    "Click the + (Add Volume) button in the toolbar.",
+    "Give the new volume a clear name (for example TestSpace) and leave Format on APFS.",
+    "Optional: click Size Options if you want a Reserve Size (minimum guaranteed) or Quota Size (maximum limit).",
+    "Click Add, then click Done. The new volume appears in Finder's sidebar immediately."
+  ],
+  "undoSteps": [
+    "Copy out any files inside the extra volume that you want to keep (or confirm they are in your Time Machine backup).",
+    "Open Disk Utility and select ONLY the extra APFS volume you created (never select Macintosh HD or Data).",
+    "Click the – (Delete Volume) button in the toolbar and confirm Delete.",
+    "All free space returns immediately to your shared APFS container. If the button is dimmed, the volume is currently in use (deleting a startup volume requires macOS Recovery)."
+  ],
+  "sources": [
+    {
+      "label": "Apple Support: Add, delete, or erase APFS volumes in Disk Utility",
+      "url": "https://support.apple.com/guide/disk-utility/add-delete-or-erase-apfs-volumes-dskua9e6a110/mac"
+    },
+    {
+      "label": "Apple Support: Partition a physical disk in Disk Utility",
+      "url": "https://support.apple.com/guide/disk-utility/partition-a-physical-disk-dskutl14027/mac"
+    }
+  ]
+}
