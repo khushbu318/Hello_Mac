@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedFor": {
+    "macos": "macOS Tahoe 26 (26.7.4)"
+  },
+  "lastChecked": "2026-12-20",
+  "models": [
+    {
+      "id": "mba-m5",
+      "name": "MacBook Air (M5, 24GB / 1TB reference)",
+      "family": "air",
+      "chip": "M5",
+      "cooling": "fanless",
+      "hasMagSafe": true,
+      "hasProMotion": false,
+      "hasHighPowerMode": false,
+      "tags": ["air", "m5", "apple-silicon", "fanless", "magsafe", "charge-limit"],
+      "reference": true,
+      "notes": "10-core CPU, 8- or 10-core GPU, 13.6-inch Liquid Retina display, MagSafe 3, two Thunderbolt 4 ports, Wi-Fi 7 & Bluetooth 6. Fast-charge capable with a 70W+ USB PD adapter."
+    },
+    {
+      "id": "mba-m4",
+      "name": "MacBook Air (M4)",
+      "family": "air",
+      "chip": "M4",
+      "cooling": "fanless",
+      "hasMagSafe": true,
+      "hasProMotion": false,
+      "hasHighPowerMode": false,
+      "tags": ["air", "m4", "apple-silicon", "fanless", "magsafe", "charge-limit"],
+      "reference": false,
+      "notes": "Fanless Apple Silicon MacBook Air with MagSafe 3."
+    },
+    {
+      "id": "mba-m3",
+      "name": "MacBook Air (M3)",
+      "family": "air",
+      "chip": "M3",
+      "cooling": "fanless",
+      "hasMagSafe": true,
+      "hasProMotion": false,
+      "hasHighPowerMode": false,
+      "tags": ["air", "m3", "apple-silicon", "fanless", "magsafe", "charge-limit"],
+      "reference": false,
+      "notes": "Fanless Apple Silicon MacBook Air with MagSafe 3."
+    },
+    {
+      "id": "mba-m2",
+      "name": "MacBook Air (M2)",
+      "family": "air",
+      "chip": "M2",
+      "cooling": "fanless",
+      "hasMagSafe": true,
+      "hasProMotion": false,
+      "hasHighPowerMode": false,
+      "tags": ["air", "m2", "apple-silicon", "fanless", "magsafe", "charge-limit"],
+      "reference": false,
+      "notes": "Fanless Apple Silicon MacBook Air with MagSafe 3."
+    },
+    {
+      "id": "mba-m1",
+      "name": "MacBook Air (M1)",
+      "family": "air",
+      "chip": "M1",
+      "cooling": "fanless",
+      "hasMagSafe": false,
+      "hasProMotion": false,
+      "hasHighPowerMode": false,
+      "tags": ["air", "m1", "apple-silicon", "fanless", "usb-c-charge"],
+      "reference": false,
+      "notes": "Fanless Apple Silicon MacBook Air charging via USB-C only (no MagSafe 3)."
+    },
+    {
+      "id": "mbp-14-16",
+      "name": "MacBook Pro 14\" / 16\" (M1 Pro–M5 Pro/Max)",
+      "family": "pro",
+      "chip": "M-series Pro/Max",
+      "cooling": "active",
+      "hasMagSafe": true,
+      "hasProMotion": true,
+      "hasHighPowerMode": true,
+      "tags": ["pro", "apple-silicon", "active-cooling", "magsafe", "promotion", "high-power", "charge-limit"],
+      "reference": false,
+      "notes": "Active fan cooling, ProMotion display (up to 120Hz), MagSafe 3, and Energy Modes including High Power on supported Pro/Max models."
+    },
+    {
+      "id": "mbp-13-14-base",
+      "name": "MacBook Pro 13\" / 14\" base (M1–M5)",
+      "family": "pro",
+      "chip": "M-series",
+      "cooling": "active",
+      "hasMagSafe": true,
+      "hasProMotion": true,
+      "hasHighPowerMode": false,
+      "tags": ["pro", "apple-silicon", "active-cooling", "magsafe", "promotion", "charge-limit"],
+      "reference": false,
+      "notes": "Active fan cooling; 13-inch M1/M2 models use USB-C charging and Touch Bar rather than MagSafe 3 and ProMotion."
+    }
+  ],
+  "osVersions": [
+    {
+      "id": "26",
+      "name": "macOS Tahoe (26) — Tested reference",
+      "major": 26,
+      "reference": true,
+      "isOlder": false
+    },
+    {
+      "id": "15",
+      "name": "macOS Sequoia (15) — Older",
+      "major": 15,
+      "reference": false,
+      "isOlder": true
+    },
+    {
+      "id": "14",
+      "name": "macOS Sonoma (14) — Older",
+      "major": 14,
+      "reference": false,
+      "isOlder": true
+    },
+    {
+      "id": "13",
+      "name": "macOS Ventura (13) — Older",
+      "major": 13,
+      "reference": false,
+      "isOlder": true
+    }
+  ]
+}
