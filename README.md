@@ -4,7 +4,6 @@
 
 Live site (once GitHub Pages is enabled): **https://khushbu318.github.io/Hello_Mac/**
 
-![Hello_Mac screenshot placeholder — replace with a light/dark screenshot once live](docs/screenshot-placeholder.txt)
 
 ---
 
