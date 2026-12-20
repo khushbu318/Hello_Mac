@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- index.html — Semantic shell for Hello_Mac (single-page tabbed static guide). -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello_Mac — A calm, practical guide for first-time Mac users</title>
+  <meta name="description" content="A calm, practical, beginner-friendly guide for first-time Mac users and everyday coders using VS Code on macOS." />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+
+  <!-- Zero-flash theme initialization (runs before CSS paints) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('hello_mac_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/themes.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/layout.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#start" class="brand" id="brand-home" aria-label="Hello_Mac Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30">
+            <rect x="4" y="4" width="56" height="56" rx="14" fill="currentColor" opacity="0.12" />
+            <rect x="14" y="16" width="36" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="4" />
+            <path d="M10 46h44l-3.5 5h-37z" fill="currentColor" />
+          </svg>
+        </span>
+        <span>Hello_Mac</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn search-trigger" id="global-search-open" aria-label="Search the entire guide" aria-haspopup="dialog" aria-controls="search-modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-trigger-label">Search guide</span>
+          <span class="search-trigger-kbd" aria-hidden="true">⌘K</span>
+        </button>
+
+        <button type="button" class="btn btn-icon theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle light/dark theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="context-bar" aria-label="Your Mac configuration">
+    <div class="container context-bar-inner">
+      <div class="selector-group">
+        <div class="selector-field">
+          <label for="model-select">Mac model</label>
+          <select id="model-select" class="select" aria-label="Select your Mac model">
+            <option value="mba-m5">Loading models…</option>
+          </select>
+        </div>
+        <div class="selector-field">
+          <label for="os-select">macOS</label>
+          <select id="os-select" class="select" aria-label="Select your macOS version">
+            <option value="26">Loading versions…</option>
+          </select>
+        </div>
+      </div>
+      <div id="model-summary" class="model-summary" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <nav class="tab-bar-wrap" aria-label="Guide sections">
+    <div class="container">
+      <div class="tab-bar" role="tablist" aria-label="Hello_Mac guide tabs" id="tab-list">
+        <button type="button" role="tab" class="tab-btn" id="tab-start" aria-controls="panel-start" aria-selected="true" data-tab="start">Start Here</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-settings" aria-controls="panel-settings" aria-selected="false" data-tab="settings" tabindex="-1">Settings</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-macos" aria-controls="panel-macos" aria-selected="false" data-tab="macos" tabindex="-1">macOS Shortcuts</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-vscode" aria-controls="panel-vscode" aria-selected="false" data-tab="vscode" tabindex="-1">VS Code</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-battery" aria-controls="panel-battery" aria-selected="false" data-tab="battery" tabindex="-1">Battery</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-heat" aria-controls="panel-heat" aria-selected="false" data-tab="heat" tabindex="-1">Heat</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-partition" aria-controls="panel-partition" aria-selected="false" data-tab="partition" tabindex="-1">Disk Partition</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-habits" aria-controls="panel-habits" aria-selected="false" data-tab="habits" tabindex="-1">Care &amp; Reminders</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-tips" aria-controls="panel-tips" aria-selected="false" data-tab="tips" tabindex="-1">Tips &amp; Myths</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <div id="load-error" class="callout callout-danger" role="alert" hidden></div>
+
+      <section id="panel-start" class="tab-panel" role="tabpanel" aria-labelledby="tab-start">
+        <div class="hero">
+          <span class="hero-eyebrow">Beginner Guide · Independent &amp; Free</span>
+          <h1>Hello_Mac</h1>
+          <p>A calm, practical guide for first-time Mac users and beginner coders. No jargon, no cleaner apps, no clutter — just the habits, shortcuts, and settings that actually matter.</p>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary" data-jump-tab="settings">Recommended Settings</button>
+            <button type="button" class="btn" data-jump-tab="macos">macOS Shortcuts</button>
+            <button type="button" class="btn" data-jump-tab="vscode">VS Code Shortcuts</button>
+          </div>
+          <p class="meta-line" style="margin-top: 1rem; margin-bottom: 0;">
+            Primary tested reference: MacBook Air (Apple M5 chip, 24GB RAM, 1TB SSD, macOS Tahoe 26). Other Apple Silicon MacBook Air &amp; Pro models and older macOS versions are clearly noted.
+          </p>
+        </div>
+        <div id="start-content" class="stack-lg">
+          <p class="meta-line">Loading setup checklist…</p>
+        </div>
+      </section>
+
+      <section id="panel-settings" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <div class="section-header">
+          <h2>Settings</h2>
+          <p class="lead">Practical defaults tailored to the Mac model and macOS version selected above. Every item shows priority, where to find it, and why it helps.</p>
+        </div>
+        <div id="settings-content" class="stack-lg"></div>
+      </section>
+
+      <section id="panel-macos" class="tab-panel" role="tabpanel" aria-labelledby="tab-macos" hidden>
+        <div class="section-header">
+          <h2>macOS Shortcuts</h2>
+          <p class="lead">Search by action or key, filter by category, and copy any shortcut. Learn the five modifier keys first and most Mac apps click into place.</p>
+        </div>
+        <div id="macos-content"></div>
+      </section>
+
+      <section id="panel-vscode" class="tab-panel" role="tabpanel" aria-labelledby="tab-vscode" hidden>
+        <div class="section-header">
+          <h2>VS Code on Mac</h2>
+          <p class="lead">Everyday keyboard shortcuts for Visual Studio Code on macOS, using Mac key symbols. Where a command has no universal default shortcut, the menu or Command Palette path is shown honestly.</p>
+        </div>
+        <div id="vscode-content"></div>
+      </section>
+
+      <section id="panel-battery" class="tab-panel" role="tabpanel" aria-labelledby="tab-battery" hidden>
+        <div class="section-header">
+          <h2>Battery Guide</h2>
+          <p class="lead">Calm, balanced charging advice based on official Apple Support guidance — including whether leaving the charger plugged in is fine and what macOS battery features actually do.</p>
+        </div>
+        <div id="battery-content" class="stack-lg"></div>
+      </section>
+
+      <section id="panel-heat" class="tab-panel" role="tabpanel" aria-labelledby="tab-heat" hidden>
+        <div class="section-header">
+          <h2>Heat Guide</h2>
+          <p class="lead">What is normal on a MacBook, how to read Activity Monitor without guessing, and a simple step-by-step checklist when your Mac feels warm or hot.</p>
+        </div>
+        <div id="heat-content" class="stack-lg"></div>
+      </section>
+
+      <section id="panel-partition" class="tab-panel" role="tabpanel" aria-labelledby="tab-partition" hidden>
+        <div class="section-header">
+          <h2>Do I Need a Disk Partition?</h2>
+          <p class="lead">Short answer: almost never on Apple Silicon Macs. Here is why APFS volumes are usually the better choice, when exceptions exist, and how to make changes safely.</p>
+        </div>
+        <div id="partition-content" class="stack-lg"></div>
+      </section>
+
+      <section id="panel-habits" class="tab-panel" role="tabpanel" aria-labelledby="tab-habits" hidden>
+        <div class="section-header">
+          <h2>Care Habits &amp; Reminders</h2>
+          <p class="lead">Simple maintenance routines for keeping your Mac reliable and clean. Copy the text into Reminders or download an <code>.ics</code> calendar file — no server or notification permissions needed.</p>
+        </div>
+        <div id="habits-content" class="stack-lg"></div>
+      </section>
+
+      <section id="panel-tips" class="tab-panel" role="tabpanel" aria-labelledby="tab-tips" hidden>
+        <div class="section-header">
+          <h2>Tips &amp; Common Mistakes</h2>
+          <p class="lead">Helpful habits for new Mac users, common myths cleared up, and the things you honestly do not need to buy or install.</p>
+        </div>
+        <div id="tips-content" class="stack-lg"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-meta">
+        <p><strong>Hello_Mac</strong> is an independent, open-source beginner guide. It is not affiliated with, endorsed by, or sponsored by Apple Inc. or Microsoft Corporation. Apple, Mac, MacBook Air, MacBook Pro, macOS, and VS Code are product names belonging to their respective owners.</p>
+        <p><strong>Privacy:</strong> No cookies, no trackers, no analytics, no backend. Your browser's <code>localStorage</code> stores <em>only</em> your theme choice, selected Mac model/macOS version, and checklist progress.</p>
+        <p id="verification-note">Last verified for macOS Tahoe 26 (26.7.4) and VS Code 1.151 (December 2026).</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/khushbu318/Hello_Mac/issues" target="_blank" rel="noopener noreferrer">Report a mistake</a>
+        <a href="https://github.com/khushbu318/Hello_Mac" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Dialog -->
+  <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-label" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label id="search-modal-label" for="global-search-input" class="sr-only">Search across all Hello_Mac guides and shortcuts</label>
+        <input id="global-search-input" type="search" placeholder="Search shortcuts, settings, battery, APFS, VS Code…" autocomplete="off" />
+        <button type="button" class="btn btn-sm" id="global-search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div id="global-search-results" class="modal-results" role="region" aria-live="polite">
+        <p class="meta-line" style="padding: 0.75rem;">Type a keyword like <code>screenshot</code>, <code>FileVault</code>, <code>word wrap</code>, <code>hot</code>, or <code>APFS</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="container" style="padding: 2rem;">
+      <p><strong>JavaScript is turned off.</strong> Hello_Mac loads its guide content from local JSON files using JavaScript modules. Please enable JavaScript and serve the folder from a local server (for example <code>python3 -m http.server</code>).</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>
